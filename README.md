@@ -1,5 +1,5 @@
 ## Poushali Sanyal — Portfolio Website
-This is my personal portfolio website, built using **HTML** and **Tailwind CSS**, to showcase my skills, projects, certifications, and contact details. It serves as a one-stop destination for recruiters, collaborators, and anyone interested in learning more about my work in data science and machine learning.
+This is my personal portfolio website, built using **HTML** and **Tailwind CSS**, to showcase my skills, projects, certifications, and contact details. It serves as a one-stop destination for recruiters, collaborators, and anyone interested in learning more about my work as an AI Engineer building LLM applications, RAG pipelines and agents.
 ## Live Website
 View Portfolio: https://poushalisanyal.github.io/portfolio/
 ## Features
@@ -11,6 +11,7 @@ View Portfolio: https://poushalisanyal.github.io/portfolio/
   - Hero Introduction
   - About Me
   - Skills & Expertise
+  - Experience
   - Projects Showcase
   - Certifications & Achievements
   - Contact Information

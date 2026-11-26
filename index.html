@@ -1,256 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poushali Sanyal | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poushali Sanyal | AI Engineer</title>
+<meta name="description" content="Poushali Sanyal, AI Engineer building LLM applications, RAG pipelines and LangGraph agents. Open to fresher AI Engineer roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c12; --bg2:#10131c; --card:#141824; --line:#232a3b;
+  --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7489;
+  --accent:#7c8cff; --accent2:#38d6c4; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;scroll-margin-top:64px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:40px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,12,18,.75);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;align-items:center;list-style:none}
+.links a{font-size:14px;color:var(--muted);transition:color .2s}
+.links a:hover,.links a.active{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#0a0c12}
+.btn-primary:hover{background:#95a2ff}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:8px 16px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:64px}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-160px;background:radial-gradient(circle,rgba(124,140,255,.22),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:-180px;bottom:-200px;background:radial-gradient(circle,rgba(56,214,196,.14),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--bg2);margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(61,220,132,.05)}}
+.hero h1{font-size:clamp(42px,7vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin-bottom:18px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:22px}
+.hero .lead{font-size:17px;color:var(--muted);max-width:560px;margin-bottom:36px}
+.hero .lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px}
+.socials{display:flex;gap:18px;font-size:14px;color:var(--dim)}
+.socials a:hover{color:var(--text)}
+.photo{position:relative;justify-self:center}
+.photo img{width:320px;height:320px;object-fit:cover;border-radius:28px;border:1px solid var(--line);position:relative;z-index:1}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:.35;filter:blur(24px)}
+.term{position:absolute;z-index:2;left:-48px;bottom:-24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.7;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.term .k{color:var(--accent)} .term .s{color:var(--accent2)} .term .c{color:var(--dim)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);overflow:hidden}
+.stat{padding:28px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.stat span{font-size:14px;color:var(--muted)}
+.stats-sec{padding:0 0 24px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about-grid p{color:var(--muted);font-size:17px;margin-bottom:18px}
+.about-grid p b{color:var(--text);font-weight:600}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact:last-child{border-bottom:0}
+.fact span:first-child{color:var(--dim)}
+.fact span:last-child{text-align:right}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.job{position:relative;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job.past::before{border-color:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#34405a}
+.job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.job h3{font-size:20px;font-weight:700}
+.date{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim)}
+.org{color:var(--accent);font-weight:500;margin-bottom:16px}
+.card ul{list-style:none}
+.card li{position:relative;padding-left:20px;color:var(--muted);margin-bottom:10px}
+.card li::before{content:"▹";position:absolute;left:0;color:var(--accent2)}
+.card li b{color:var(--text);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;color:#3ddc84;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.25);padding:2px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj{display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.proj-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(124,140,255,.12);font-size:22px}
+.proj h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.proj p{color:var(--muted);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent2);background:rgba(56,214,196,.08);border:1px solid rgba(56,214,196,.2);padding:4px 10px;border-radius:6px}
+.ext{color:var(--dim);font-size:14px;transition:color .2s}
+.ext:hover{color:var(--accent)}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.featured .flow{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px;font-size:13px;align-self:center}
+.flow-step{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.flow-arrow{text-align:center;color:var(--dim);line-height:1.6}
+.flow-step i{font-style:normal;color:var(--accent);font-weight:600;min-width:18px}
+.flow-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub-h{font-size:18px;font-weight:700;color:var(--muted);margin:56px 0 20px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mini{padding:22px}
+.mini h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.mini p{color:var(--muted);font-size:14.5px}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.skill h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--text)}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.edu h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.edu p{color:var(--muted)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+
+/* CONTACT */
+.contact{text-align:center;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.contact h2{margin-bottom:16px}
+.contact p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 36px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero-grid,.about-grid,.featured{grid-template-columns:1fr}
+  .photo{order:-1}
+  .photo img{width:220px;height:220px}
+  .term{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .proj-grid,.mini-grid,.edu-grid{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 0}
+  .links.open{display:flex}
+  .links li{width:100%}
+  .links a{display:block;padding:12px 24px}
+  section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
+<body>
 
-<body class="bg-black text-white">
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo">Poushali<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="Poushali_Sanyal_Resume.pdf" target="_blank" class="btn btn-ghost btn-sm">Resume</a></li>
+    </ul>
+  </div>
+</nav>
 
-<!-- HEADER -->
-<header class="bg-black fixed w-full z-10 shadow-sm">
-    <nav class="container mx-auto flex justify-between items-center py-4 px-6">
-        <a href="#" class="text-2xl font-extrabold tracking-wide uppercase">
-            POUSHALI SANYAL
-        </a>
-        <ul class="hidden md:flex space-x-6">
-            <li><a href="#home" class="hover:text-blue-400">Home</a></li>
-            <li><a href="#about" class="hover:text-blue-400">About</a></li>
-            <li><a href="#skills" class="hover:text-blue-400">Skills</a></li>
-            <li><a href="#experience" class="hover:text-blue-400">Experience</a></li>
-            <li><a href="#portfolio" class="hover:text-blue-400">Projects</a></li>
-            <li><a href="#certifications" class="hover:text-blue-400">Certifications</a></li>
-            <li><a href="#contact" class="hover:text-blue-400">Contact</a></li>
-        </ul>
-    </nav>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span>Open to full-time AI Engineer roles · 2026 graduate</div>
+      <h1>Hi, I'm Poushali.<br><span class="grad">I build AI agents.</span></h1>
+      <p class="role">AI Engineer · LLMs · RAG · LangGraph · FastAPI</p>
+      <p class="lead">
+        I build LLM applications end to end, from retrieval pipelines and multi-agent systems to the
+        backends that serve them. Right now I'm an <b>AI Intern at TradeVed</b>, where my agents are
+        <b>live in production</b> on a fintech platform.
+      </p>
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">View my work →</a>
+        <a href="Poushali_Sanyal_Resume.pdf" target="_blank" class="btn btn-ghost">Download resume</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/poushalisanyal" target="_blank">GitHub ↗</a>
+        <a href="https://linkedin.com/in/poushali-sanyal-1915a2314" target="_blank">LinkedIn ↗</a>
+        <a href="mailto:sanyalpoushali19@gmail.com">Email ↗</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/WhatsApp Image 2025-06-30 at 09.57.32.jpeg" alt="Poushali Sanyal">
+      <div class="term mono">
+        <span class="c"># currently building</span><br>
+        <span class="k">agent</span> = <span class="s">"Quad"</span><br>
+        <span class="k">status</span> = <span class="s">"in production"</span>
+      </div>
+    </div>
+  </div>
 </header>
 
-<!-- HOME -->
-<section id="home" class="h-screen flex items-center justify-center bg-gradient-to-r from-blue-600 to-black text-center px-6">
-    <div class="max-w-5xl">
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight">
-            Poushali Sanyal
-        </h1>
-
-        <p class="text-xl md:text-2xl mb-6 text-gray-200">
-            Data Scientist | Machine Learning & Deep Learning
-        </p>
-
-        <p class="text-xl md:text-2xl mb-6 opacity-90 leading-relaxed">
-            My learning began with numbers — structured, logical, and certain.
-            But it was in data, with all its imperfections and hidden patterns, that I found real curiosity.
-            Over the last 2+ years, I have worked extensively on machine learning and deep learning projects,
-            not as academic tasks, but as practical explorations of how models learn, fail, improve, and generalize.
-        </p>
-
-        <p class="text-lg md:text-xl mb-10 text-gray-300 leading-relaxed">
-            I approach data science as a problem-solving discipline — combining mathematical reasoning,
-            algorithmic thinking, and experimentation to extract insight from complex data.
-            I am actively seeking opportunities where I can contribute meaningfully,
-            learn from real-world challenges, and grow as a data scientist in a rigorous environment.
-        </p>
-
-        <a href="#portfolio" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:scale-105 transition">
-            View My Work
-        </a>
+<!-- STATS -->
+<div class="stats-sec">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>1,350+</b><span>textbook pages grounded with citations</span></div>
+      <div class="stat"><b>200</b><span>question eval set for a RAG system</span></div>
+      <div class="stat"><b>3,200+</b><span>chunks indexed for semantic search</span></div>
+      <div class="stat"><b>M.Sc.</b><span>Maths with Computer Science</span></div>
     </div>
-</section>
+  </div>
+</div>
 
 <!-- ABOUT -->
-<section id="about" class="py-16 bg-black">
-    <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12">
-        <div class="w-full md:w-1/3 flex justify-center">
-            <img src="images/WhatsApp Image 2025-06-30 at 09.57.32.jpeg"
-                 class="rounded-full w-64 h-64 object-cover border-4 border-white">
-        </div>
-
-        <div class="w-full md:w-2/3">
-            <h2 class="text-4xl font-extrabold mb-4 uppercase tracking-wide">About Me</h2>
-            <div class="w-20 h-1 bg-blue-500 mb-6"></div>
-
-            <p class="text-lg leading-relaxed mb-4">
-                I am a mathematics graduate with a strong inclination toward applied problem-solving.
-                After completing my B.Sc. (Hons) in Mathematics from Ramanujan College, University of Delhi,
-                I am currently pursuing an M.Sc. in Mathematics with Computer Science from Jamia Millia Islamia.
-                This academic background has trained me to think rigorously, reason logically,
-                and approach problems with precision.
-            </p>
-
-            <p class="text-lg leading-relaxed mb-4">
-                While theory built my foundation, working with real data shaped my understanding.
-                Over the past 2+ years, I have independently developed multiple machine learning and deep learning projects,
-                gaining hands-on experience in data preprocessing, exploratory data analysis,
-                feature engineering, model training, evaluation, and deployment.
-            </p>
-
-            <p class="text-lg leading-relaxed mb-4">
-                My work spans supervised learning, deep learning-based image classification,
-                NLP-driven sentiment analysis, and semantic search systems using vector embeddings.
-                Through these projects, I have learned how algorithms behave on imperfect data,
-                how assumptions break, and how iterative experimentation leads to meaningful insight.
-            </p>
-
-            <p class="text-lg leading-relaxed text-gray-300">
-                I am motivated by environments that value clarity of thought, intellectual honesty,
-                and practical impact. I am looking for opportunities where I can apply my skills responsibly,
-                continue learning at depth, and contribute to data-driven decision-making.
-            </p>
-        </div>
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">01 · About</p>
+    <h2>From mathematics to machines that reason.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>
+          My background is in <b>mathematics</b>: a B.Sc. (Hons) from the University of Delhi and an
+          M.Sc. in Mathematics with Computer Science from Jamia Millia Islamia. That training shows up
+          in how I build: I like systems I can measure.
+        </p>
+        <p>
+          At <b>TradeVed</b> I design multi-agent systems, RAG pipelines and FastAPI services, and deploy
+          them on Azure. I spend as much time on evaluation as on building, testing agents against
+          prompt injection, scam queries, typos and off-topic questions.
+        </p>
+        <p>
+          I'm looking for a <b>fresher AI / ML Engineer role</b> where I can ship LLM products,
+          learn from strong engineers and own features end to end.
+        </p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><span>Role</span><span>AI Engineer</span></div>
+        <div class="fact"><span>Currently</span><span>AI Intern, TradeVed</span></div>
+        <div class="fact"><span>Location</span><span>Noida, India</span></div>
+        <div class="fact"><span>Focus</span><span>LLMs, RAG, Agents</span></div>
+        <div class="fact"><span>Available</span><span style="color:#3ddc84">Full-time, 2026</span></div>
+      </div>
     </div>
+  </div>
 </section>
-
-<!-- SKILLS -->
-<section id="skills" class="py-16 bg-black">
-    <div class="container mx-auto px-6 md:px-12 max-w-4xl">
-        <h2 class="text-4xl font-extrabold text-center uppercase tracking-wide mb-10">Technical Skills</h2>
-        <div class="space-y-4 text-gray-300 text-lg">
-            <p><strong>Programming:</strong> Python, Java, SQL, C, HTML, CSS</p>
-            <p><strong>Core CS:</strong> Object-Oriented Programming, Data Structures & Algorithms</p>
-            <p><strong>Data Science:</strong> Data Cleaning, Feature Engineering, Encoding, Scaling, Exploratory Data Analysis (EDA)</p>
-            <p><strong>Machine Learning:</strong> Regression, Classification, Cross-Validation, Hyperparameter Tuning</p>
-            <p><strong>Algorithms:</strong> Logistic Regression, Decision Trees, Random Forest, KNN, SVM, PCA, XGBoost</p>
-            <p><strong>Deep Learning:</strong> MLP, CNN, Transfer Learning (VGG16)</p>
-            <p><strong>NLP & Multilingual NLP:</strong> Text Preprocessing, Sentiment Analysis, Transformer Models, BERT, XLM-RoBERTa</p>
-            <p><strong>Semantic Search & RAG:</strong> Sentence Transformers, Vector Embeddings, FAISS, LangChain</p>
-            <p><strong>Tools & Frameworks:</strong> Pandas, NumPy, Scikit-learn, TensorFlow, Keras, Hugging Face Transformers, FastAPI</p>
-        </div>
-    </div>
-</section>
-
 
 <!-- EXPERIENCE -->
-<section id="experience" class="py-16 bg-black">
-    <div class="container mx-auto px-6 md:px-12 max-w-4xl">
-        <h2 class="text-4xl font-extrabold text-center uppercase tracking-wide mb-10">Experience</h2>
-
-        <div class="space-y-8">
-            <div class="bg-gray-900 p-6 rounded-xl">
-                <h3 class="text-2xl font-semibold">Data Science Intern</h3>
-                <p class="text-gray-400 mb-2">Internboot | Sep 2025 – Dec 2025</p>
-                <p class="text-gray-300">
-                   Worked on end-to-end data science workflows using real-world business datasets.
-                    Performed data cleaning, preprocessing, and exploratory data analysis (EDA) to identify trends, anomalies, and data quality issues.
-                    Applied feature engineering techniques to improve model input representation and predictive performance.
-                    Built and evaluated regression models using Scikit-learn, focusing on error metrics, residual analysis, and model interpretability.
-                    Gained hands-on experience in applying machine learning concepts beyond academic datasets, understanding practical constraints and trade-offs.
-                    Collaborated with mentors to translate analytical results into actionable insights for decision-making.
-                </p>
-            </div>
-
-            <div class="bg-gray-900 p-6 rounded-xl">
-                <h3 class="text-2xl font-semibold">Data Science Intern</h3>
-                <p class="text-gray-400 mb-2">
-                    International Institute of SDGs and Public Policy Research | Jul 2025 – Oct 2025
-                </p>
-                <p class="text-gray-300">
-                    Executed the complete machine learning lifecycle on structured datasets aligned with sustainability and public policy research.
-                    Conducted detailed exploratory data analysis to uncover patterns, correlations, and data-driven insights relevant to policy outcomes.
-                    Performed feature engineering, encoding, and normalization to enhance model robustness and generalization.
-                    Developed and compared multiple classification models using Scikit-learn, applying cross-validation and evaluation metrics such as accuracy, precision, recall, and F1-score.
-                    Created visualizations and analytical summaries to communicate findings effectively to non-technical stakeholders.
-                    Strengthened understanding of applying data science techniques in socially impactful and research-oriented domains.
-                </p>
-            </div>
+<section id="experience" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="eyebrow">02 · Experience</p>
+    <h2>Where I've worked</h2>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="card">
+          <div class="job-head"><h3>AI Intern <span class="pill">Current</span></h3><span class="date">Jul 2026 – Present</span></div>
+          <p class="org">TradeVed Fintech Labs Pvt. Ltd.</p>
+          <ul>
+            <li>Developed <b>Quad</b>, a multi-agent financial analysis system that combines technical, fundamental, macro and news analysis into one report, live on the TradeVed platform.</li>
+            <li>Built a <b>RAG-based financial term explainer</b> over 7 NISM and SEBI workbooks, evaluated on a 200-question test set covering advice requests, scams and prompt injection.</li>
+            <li>Built <b>FastAPI</b> backends and databases for these agents and for IPO research and strategy validation agents, debugged LLM outputs, and deployed them on <b>Azure</b>.</li>
+          </ul>
         </div>
+      </div>
+      <div class="job past reveal">
+        <div class="card">
+          <div class="job-head"><h3>Data Science Intern</h3><span class="date">Sep 2025 – Dec 2025</span></div>
+          <p class="org">Internboot</p>
+          <ul><li>Cleaned and analysed structured datasets with Python, SQL, Pandas and NumPy, and built KPI dashboards from the results.</li></ul>
+        </div>
+      </div>
+      <div class="job past reveal">
+        <div class="card">
+          <div class="job-head"><h3>Data Science Intern</h3><span class="date">Jul 2025 – Oct 2025</span></div>
+          <p class="org">International Institute of SDGs and Public Policy Research</p>
+          <ul><li>Built Power BI dashboards for the research team and automated the data cleaning behind them.</li></ul>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="portfolio" class="py-16 bg-black">
-    <div class="container mx-auto px-6 md:px-12">
-        <h2 class="text-4xl font-extrabold text-center uppercase tracking-wide mb-12">Projects</h2>
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">03 · Projects</p>
+    <h2>Things I've built</h2>
+    <div class="proj-grid">
 
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-gray-900 p-6 rounded-xl">
-                <h3 class="text-2xl font-semibold mb-2">Personality Trait Prediction</h3>
-                <p class="text-gray-300">
-                Developed a supervised machine learning pipeline to predict personality traits (Introvert/Extrovert) from behavioral and survey-based data.
-                Performed extensive data preprocessing including missing value imputation, categorical encoding, feature scaling, and outlier handling to ensure model robustness.
-                Conducted exploratory data analysis (EDA) to identify key behavioral indicators influencing personality classification.
-                Implemented and compared multiple classifiers including Support Vector Machines (SVM) and Multilayer Perceptron (MLP), using K-Fold cross-validation to prevent overfitting and ensure generalization.
-                Achieved a 92% F1-score and 93% recall, indicating strong performance on imbalanced class distributions.
-                Deployed the final model using FastAPI, enabling real-time predictions through RESTful APIs and improving accessibility for downstream applications.
-                </p>
-            </div>
-
-            <div class="bg-gray-900 p-6 rounded-xl">
-                <h3 class="text-2xl font-semibold mb-2">Apparel Brand Image Classifier</h3>
-                <p class="text-gray-300">
-                    Designed and implemented a deep learning-based image classification system to identify apparel brands such as Nike, Adidas, and Converse from product images.
-                    Utilized Convolutional Neural Networks (CNNs) with VGG16 transfer learning, leveraging pretrained ImageNet weights to extract high-level visual features.
-                    Fine-tuned upper convolutional layers to adapt the model to domain-specific patterns while reducing training time and computational cost.
-                    Applied data augmentation techniques to improve model generalization across varied lighting and image orientations.
-                    Used training callbacks such as EarlyStopping and ModelCheckpoint to prevent overfitting and stabilize convergence.
-                    Evaluated performance using validation accuracy and loss curves across multiple epochs.
-                </p>
-            </div>
-
-            <div class="bg-gray-900 p-6 rounded-xl">
-    <h3 class="text-2xl font-semibold mb-2">Multilingual Sentiment Analysis System</h3>
-    <p class="text-gray-300">
-        Developed a multilingual sentiment analysis system to classify text across English, Chinese, and Japanese datasets, focusing on cross-lingual generalization using transformer-based models. The project involved extensive text preprocessing, including data cleaning, normalization, and handling of special characters and emojis, followed by fine-tuning the XLM-RoBERTa model for sentiment classification. The model was evaluated on multilingual and cross-lingual data, where it demonstrated strong performance and better generalization compared to baseline approaches, highlighting the effectiveness of multilingual transformers in handling diverse language inputs. 
-    </p>
-</div>
-
-
-            <div class="bg-gray-900 p-6 rounded-xl">
-                <h3 class="text-2xl font-semibold mb-2">NLP – Sentiment Analysis</h3>
-                <p class="text-gray-300">
-                    Developed an end-to-end Natural Language Processing pipeline for sentiment analysis under academic supervision.
-                    Performed comprehensive text preprocessing including tokenization, lemmatization, stop-word removal, and normalization.
-                    Implemented transformer-based models such as BERT to generate contextual embeddings capturing semantic meaning beyond surface-level text.
-                    Compared transformer-based approaches with lexicon-based methods like VADER to evaluate accuracy, interpretability, and performance trade-offs.
-                    Applied sentiment classification and aspect-based opinion extraction to analyze user opinions and emotional polarity in text datasets.
-                    Strengthened understanding of NLP model evaluation and real-world text variability.
-                </p>
-            </div>
+      <article class="card proj featured reveal">
+        <div>
+          <div class="proj-top">
+            <div class="proj-icon">📚</div>
+            <a href="https://github.com/poushalisanyal" target="_blank" class="ext">GitHub ↗</a>
+          </div>
+          <h3>AI Concepts Explainer</h3>
+          <p>An AI tutor that explains ML, deep learning and NLP concepts at three levels, grounded in 3 textbooks (1,350+ pages) with page-level citations.</p>
+          <ul>
+            <li>Two-stage retrieval: exact lookup in an <b>OKF knowledge graph</b> (394 sections), falling back to <b>ChromaDB</b> semantic search over 3,200+ chunks.</li>
+            <li><b>LangGraph</b> agent routes on retrieval score; Llama 3.3 on Groq returns <b>Pydantic</b>-validated JSON, cached to stay within free-tier limits.</li>
+            <li>Tested on 40 questions covering typos, off-topic queries and prompt injection.</li>
+          </ul>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">Groq</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span></div>
         </div>
+        <div class="flow mono">
+          <div class="flow-step"><i>1</i>User question</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step"><i>2</i>Section lookup · knowledge graph</div>
+          <div class="flow-arrow">↓ no exact match</div>
+          <div class="flow-step"><i>3</i>Semantic search · ChromaDB</div>
+          <div class="flow-arrow">↓ route on score</div>
+          <div class="flow-split">
+            <div class="flow-step">Book-grounded</div>
+            <div class="flow-step">General answer</div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step"><i>✓</i>Validated JSON + citations</div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="proj-top">
+          <div class="proj-icon">📈</div>
+          <span class="ext">Production · TradeVed</span>
+        </div>
+        <h3>Quad: Multi-Agent Financial Analysis</h3>
+        <p>Specialist agents for technical, fundamental, macro and news analysis, combined into one report. Live on the TradeVed platform.</p>
+        <div class="tags"><span class="tag">Multi-Agent</span><span class="tag">LLMs</span><span class="tag">FastAPI</span><span class="tag">Azure</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="proj-top">
+          <div class="proj-icon">🌍</div>
+          <a href="https://github.com/poushalisanyal" target="_blank" class="ext">GitHub ↗</a>
+        </div>
+        <h3>Cross-Lingual Sentiment Analysis</h3>
+        <p>Fine-tuned XLM-RoBERTa to classify multilingual customer reviews (69.9% test accuracy), with preprocessing, visualisation and a per-language performance comparison.</p>
+        <div class="tags"><span class="tag">Transformers</span><span class="tag">XLM-RoBERTa</span><span class="tag">NLP</span></div>
+      </article>
     </div>
+
+    <h3 class="sub-h">Earlier ML projects</h3>
+    <div class="mini-grid">
+      <div class="card mini reveal"><h4>Personality Trait Prediction</h4><p>SVM and MLP with K-Fold cross-validation (92% F1), served via FastAPI.</p></div>
+      <div class="card mini reveal"><h4>Apparel Brand Classifier</h4><p>VGG16 transfer learning with data augmentation on product images.</p></div>
+      <div class="card mini reveal"><h4>NLP Sentiment Analysis</h4><p>BERT embeddings compared against VADER for aspect-based sentiment.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="py-16 bg-black">
-    <div class="container mx-auto px-6 md:px-12 max-w-3xl">
-        <h2 class="text-4xl font-extrabold text-center uppercase tracking-wide mb-8">Certifications</h2>
-        <ul class="list-disc list-inside text-gray-300 text-lg space-y-3">
-            <li>IBM SkillsBuild – Data Analytics</li>
-            <li>IBM SkillsBuild – Introduction to Artificial Intelligence</li>
-            <li>IBM SkillsBuild – Mastering the Art of Prompting</li>
-            <li>IBM SkillsBuild – Large Language Model Basics</li>
-        </ul>
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="eyebrow">04 · Skills</p>
+    <h2>My toolkit</h2>
+    <div class="skill-grid">
+      <div class="card skill reveal"><h3>🤖 GenAI &amp; Agents</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Multi-Agent Systems</span><span class="chip">Structured Output</span></div></div>
+      <div class="card skill reveal"><h3>🔎 RAG &amp; Backend</h3><div class="chips"><span class="chip">ChromaDB</span><span class="chip">Vector Search</span><span class="chip">Sentence-Transformers</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Pydantic</span></div></div>
+      <div class="card skill reveal"><h3>🧠 ML &amp; Data</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">NLP</span><span class="chip">Transformers</span><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span></div></div>
+      <div class="card skill reveal"><h3>☁️ Tools &amp; Cloud</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Azure</span><span class="chip">SQLAlchemy</span><span class="chip">MLflow</span><span class="chip">Power BI</span></div></div>
     </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">05 · Education</p>
+    <h2>Education &amp; certifications</h2>
+    <div class="edu-grid">
+      <div class="card edu reveal"><span class="date">Aug 2024 – Aug 2026</span><h3 style="margin-top:8px">M.Sc. Mathematics with Computer Science</h3><p>Jamia Millia Islamia, New Delhi</p></div>
+      <div class="card edu reveal"><span class="date">Sep 2021 – Jul 2024</span><h3 style="margin-top:8px">B.Sc. (Hons) Mathematics</h3><p>Ramanujan College, University of Delhi</p></div>
+    </div>
+    <h3 class="sub-h">Certifications · IBM SkillsBuild</h3>
+    <div class="certs reveal">
+      <span class="chip">Data Analytics</span><span class="chip">Introduction to AI</span><span class="chip">Mastering the Art of Prompting</span><span class="chip">Large Language Model Basics</span>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="py-16 bg-gradient-to-r from-blue-600 to-black">
-    <div class="container mx-auto text-center px-6">
-        <h2 class="text-4xl font-extrabold uppercase tracking-wide mb-6">Contact</h2>
-        <p class="mb-2">Noida, India</p>
-        <p class="mb-6">
-            <a href="mailto:sanyalpoushali19@gmail.com" class="text-blue-300 hover:underline">
-                sanyalpoushali19@gmail.com
-            </a>
-        </p>
-        <div class="flex justify-center space-x-6">
-            <a href="https://linkedin.com/in/poushali-sanyal-1915a2314" class="hover:text-blue-300">LinkedIn</a>
-            <a href="https://github.com/poushalisanyal" class="hover:text-blue-300">GitHub</a>
-            <a href="https://poushalisanyal.github.io/portfolio/" class="hover:text-blue-300">Portfolio</a>
-        </div>
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <p class="eyebrow">06 · Contact</p>
+    <h2>Let's build something together.</h2>
+    <p>I'm open to full-time AI Engineer roles. If you're hiring, or just want to talk about agents and RAG, my inbox is open.</p>
+    <div class="cta">
+      <a href="mailto:sanyalpoushali19@gmail.com" class="btn btn-primary">Say hello →</a>
+      <a href="https://linkedin.com/in/poushali-sanyal-1915a2314" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/poushalisanyal" target="_blank" class="btn btn-ghost">GitHub</a>
     </div>
+  </div>
 </section>
 
-<footer class="bg-black text-gray-400 text-center py-6">
-    © 2025 Poushali Sanyal
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Poushali Sanyal · Noida, India</span>
+    <span class="mono">Built with HTML, CSS &amp; JS</span>
+  </div>
 </footer>
 
+<script>
+  const nav = document.getElementById('nav');
+  const links = document.getElementById('links');
+  document.getElementById('menuBtn').onclick = () => links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const navLinks = [...links.querySelectorAll('a[href^="#"]')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+</script>
 </body>
 </html>
-
-
-
